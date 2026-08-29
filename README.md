@@ -12,3 +12,4 @@ A dynamic survival analysis and machine learning pipeline for predicting patient
 ## Visualizations
 - Kaplan-Meier & Clinical EDA: clinical_survival_eda.png
 - Sample Patient Survival Trajectory: patient_trajectory_prediction.png
+# longitudinal-health-trajectories
