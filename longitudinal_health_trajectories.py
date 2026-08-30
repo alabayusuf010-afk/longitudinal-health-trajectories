@@ -1,3 +1,6 @@
+import matplotlib
+matplotlib.use('Agg')  # Headless backend (prevents plot rendering freezes)
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -58,6 +61,21 @@ cph = CoxPHFitter()
 cph.fit(df, duration_col='time', event_col='DEATH_EVENT')
 
 cph.print_summary()
+
+# Save Cox Summary table as an image file
+summary_df = cph.summary[['coef', 'exp(coef)', 'p', 'z']]
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.axis('off')
+table = ax.table(cellText=summary_df.round(3).values, 
+                 colLabels=summary_df.columns, 
+                 rowLabels=summary_df.index, 
+                 loc='center')
+table.auto_set_font_size(False)
+table.set_fontsize(10)
+table.scale(1.2, 1.2)
+plt.tight_layout()
+plt.savefig('cox_summary_table.png', bbox_inches='tight', dpi=300)
+print("--> Cox Summary table image saved as 'cox_summary_table.png'")
 
 # Calculate Concordance Index (C-Index)
 c_index = cph.concordance_index_
